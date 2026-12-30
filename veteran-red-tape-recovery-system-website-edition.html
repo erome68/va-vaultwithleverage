@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="The Veteran Red Tape Recovery System — a free documentation management framework from Vault With Leverage. Intake &amp; Friction Mapper, Defensible Evidence Ledger, and Submission &amp; Audit-Trail Vault. Runs entirely in your browser; your data never leaves your device." />
+    <link rel="icon" href="data:," />
+    <title>Veteran Red Tape Recovery System — Vault With Leverage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #021b45;
+        --bg-deep: #011233;
+        --surface: #0a2a63;
+        --surface-2: #10336f;
+        --surface-3: #16407f;
+        --border: #2c4f8c;
+        --border-soft: #1d3a6e;
+        --gold: #cda466;
+        --gold-bright: #e6cd97;
+        --gold-dim: #a37f45;
+        --text: #f3efe4;
+        --dim: #aebdd8;
+        --dimmer: #7e92b8;
+        --red: #f28b7d;
+        --amber: #e3ac55;
+        --green: #82cf9a;
+        --radius: 6px;
+        --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--gold-bright); }
+
+      .wrap { margin: 0 auto; width: 100%; max-width: 1024px; padding: 0 1rem; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+        border-bottom: 1px solid var(--gold-dim);
+        padding: 2.25rem 0 1.75rem;
+      }
+      .brand-line {
+        display: flex; align-items: center; gap: 0.75rem;
+        font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.32em;
+        text-transform: uppercase; color: var(--gold);
+      }
+      .brand-line::after { content: ""; flex: 1; height: 1px; background: var(--gold-dim); opacity: 0.6; }
+      .hero h1 {
+        font-family: var(--serif); font-weight: 800; line-height: 1.08;
+        font-size: clamp(2rem, 6vw, 3.4rem); margin: 0.9rem 0 0; color: var(--text);
+      }
+      .hero h1 .gold { color: var(--gold); }
+      .tagline {
+        font-family: var(--serif); font-style: italic; font-weight: 600;
+        font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--gold-bright); margin: 0.6rem 0 0;
+      }
+      .hook { margin: 1rem 0 0; max-width: 44rem; color: var(--dim); font-size: 1.02rem; }
+      .hook strong { color: var(--text); font-weight: 600; }
+      .module-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+      .chip {
+        font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+        border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.8rem; color: var(--dim);
+        background: rgba(255,255,255,0.03);
+      }
+      .chip b { color: var(--gold); font-weight: 600; }
+      .privacy-strip {
+        margin-top: 1.5rem; border: 1px solid var(--gold-dim); border-radius: var(--radius);
+        background: rgba(205,164,102,0.07); padding: 0.85rem 1rem;
+        display: flex; gap: 0.75rem; align-items: flex-start;
+      }
+      .privacy-strip svg { flex: none; margin-top: 0.15rem; }
+      .privacy-strip p { margin: 0; font-size: 0.92rem; color: var(--text); }
+      .privacy-strip p span { color: var(--dim); }
+
+      /* ---------- Readiness ---------- */
+      .readiness { border-bottom: 2px solid var(--gold); padding: 1.25rem 0 1rem; }
+      .readiness-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+      .kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); margin: 0; }
+      .verdict { font-family: var(--serif); font-weight: 800; font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.15; margin: 0.35rem 0 0; }
+      .verdict.bad { color: var(--red); }
+      .verdict.warn { color: var(--amber); }
+      .verdict.good { color: var(--green); }
+      .counts { display: flex; gap: 1.5rem; font-family: var(--mono); margin: 0; }
+      .counts dt { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+      .counts dd { margin: 0; font-size: 1.35rem; font-weight: 600; }
+      .counts dd.bad { color: var(--red); }
+      .counts dd.warn { color: var(--amber); }
+      .profile-line { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
+
+      /* ---------- Tabs ---------- */
+      .tabs { display: flex; gap: 0.5rem; margin-top: 1.1rem; }
+      .tab-btn {
+        flex: 1; cursor: pointer; border-radius: var(--radius);
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+        padding: 0.65rem 0.4rem; min-height: 3rem;
+      }
+      .tab-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #081a3a; }
+      .tab-btn:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+      /* ---------- Sections & forms ---------- */
+      .module { margin-top: 1.75rem; }
+      .module section { margin-bottom: 2.25rem; }
+      .section-title {
+        font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+        letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0;
+      }
+      .section-sub { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--dim); max-width: 46rem; }
+      .form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.9rem; }
+      @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: span 2; } }
+      label.field-label {
+        display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--dim); margin-bottom: 0.3rem;
+      }
+      .input {
+        width: 100%; border-radius: var(--radius); border: 1px solid var(--border);
+        background: var(--bg-deep); color: var(--text);
+        padding: 0.55rem 0.7rem; font-size: 0.95rem; font-family: var(--sans);
+      }
+      .input.mono { font-family: var(--mono); }
+      .input:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+      textarea.input { min-height: 4rem; resize: vertical; }
+      select.input { appearance: auto; }
+      .btn {
+        cursor: pointer; border-radius: var(--radius); border: 1px solid var(--gold);
+        background: var(--gold); color: #081a3a; padding: 0.55rem 1.25rem;
+        font-size: 0.92rem; font-weight: 700; font-family: var(--sans); min-height: 2.75rem;
+      }
+      .btn:disabled { opacity: 0.45; cursor: default; }
+      .btn-outline { background: transparent; color: var(--gold); }
+      .btn-small { min-height: 2.25rem; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 600; }
+      .btn-danger { border-color: var(--red); color: var(--red); background: transparent; }
+      .form-actions { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+      .saved-note { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
+      .form-error { color: var(--red); font-size: 0.9rem; margin: 0; }
+      .deadline-note { color: var(--amber); font-size: 0.92rem; font-weight: 500; margin: 0; }
+
+      /* ---------- Rows / lists ---------- */
+      .rows { margin-top: 0.9rem; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+      .row { background: var(--surface); padding: 0.9rem; border-bottom: 1px solid var(--border-soft); }
+      .row:last-child { border-bottom: none; }
+      .row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+      .row-title { font-size: 0.95rem; font-weight: 600; margin: 0; }
+      .tier-tag { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 0.4rem; }
+      .tier-tag.required { color: var(--red); }
+      .tier-tag.supporting { color: var(--dimmer); }
+      .status-tag { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+      .status-tag.on_file { color: var(--green); }
+      .status-tag.requested { color: var(--amber); }
+      .status-tag.not_obtained { color: var(--red); }
+      .status-tag.not_applicable { color: var(--dimmer); }
+      .row-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.6rem; align-items: end; }
+      @media (min-width: 720px) { .row-grid { grid-template-columns: 10rem 1fr 10rem auto; } }
+
+      .gap-list { list-style: none; margin: 0.9rem 0 0; padding: 0; border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+      .gap-item { display: flex; gap: 0.75rem; background: var(--surface); padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--border-soft); font-size: 0.92rem; }
+      .gap-item:last-child { border-bottom: none; }
+      .gap-sev { flex: none; font-family: var(--mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+      .gap-sev.blocking { color: var(--red); }
+      .gap-sev.warning { color: var(--amber); }
+      .gap-area { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--dim); }
+      .all-clear { margin-top: 0.9rem; border: 1px solid var(--green); border-radius: var(--radius); background: var(--surface); padding: 0.9rem 1rem; font-size: 0.92rem; font-weight: 500; color: var(--green); }
+
+      .empty-box {
+        margin-top: 0.9rem; border: 1px dashed var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 1.5rem 1rem; text-align: center; font-size: 0.9rem; color: var(--dim);
+      }
+
+      /* Ledger entries */
+      .entry-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.8rem; }
+      .entry-date { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; }
+      .entry-kind { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+      .entry-icd { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
+      .entry-standard { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .entry-standard.linked { color: var(--green); }
+      .entry-standard.unlinked { color: var(--red); }
+      .entry-version { margin-left: auto; font-family: var(--mono); font-size: 0.7rem; color: var(--dimmer); }
+      .entry-title { margin: 0.35rem 0 0; font-size: 0.95rem; font-weight: 600; }
+      .entry-detail { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--dim); white-space: pre-wrap; }
+      .entry-source { margin: 0.4rem 0 0; font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
+      .entry-actions { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+      .filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+      .filter-select { width: auto; min-width: 11rem; }
+
+      /* Checklist */
+      .progress-track { margin-top: 0.6rem; height: 0.45rem; width: 100%; border-radius: 999px; background: var(--bg-deep); overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--amber); transition: width 0.25s ease; }
+      .progress-fill.complete { background: var(--green); }
+      .check-item label { display: flex; align-items: flex-start; gap: 0.8rem; cursor: pointer; padding: 0.25rem 0; min-height: 2.75rem; }
+      .check-item input[type="checkbox"] { width: 1.4rem; height: 1.4rem; flex: none; margin-top: 0.15rem; accent-color: var(--gold); }
+      .check-label { display: block; font-size: 0.94rem; font-weight: 500; }
+      .check-item.done .check-label { color: var(--dim); text-decoration: line-through; }
+      .check-detail { display: block; font-size: 0.8rem; color: var(--dim); margin-top: 0.15rem; }
+
+      /* Receipts */
+      .receipt-confirm { margin: 0.35rem 0 0; font-family: var(--mono); font-size: 0.78rem; }
+      .receipt-confirm b { color: var(--gold-bright); }
+      .receipt-noconfirm { margin: 0.35rem 0 0; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--red); }
+      .receipt-notes { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--dim); }
+
+      /* Data panel */
+      .data-panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1rem; }
+      .data-panel p { margin: 0 0 0.8rem; font-size: 0.9rem; color: var(--dim); }
+      .data-panel p strong { color: var(--text); }
+      .data-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+      .data-status { font-family: var(--mono); font-size: 0.78rem; color: var(--green); margin: 0.7rem 0 0; min-height: 1.1em; }
+
+      /* Footer */
+      footer { margin-top: 3rem; border-top: 1px solid var(--border-soft); padding: 1.25rem 0 2rem; }
+      .disclaimer { font-size: 0.8rem; line-height: 1.65; color: var(--dim); margin: 0; }
+      .disclaimer strong { color: var(--text); }
+      .foot-brand { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; justify-content: space-between; }
+      .foot-brand .fb-name { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--gold); }
+      .foot-brand .fb-tag { font-family: var(--serif); font-style: italic; color: var(--dim); }
+      .foot-brand .fb-free { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dimmer); }
+
+      @media print {
+        body { background: #fff; color: #111; padding-bottom: 0; }
+        .hero, .tabs, .data-panel, form, .entry-actions, .btn { display: none !important; }
+        .row, .gap-item { background: #fff; }
+        .verdict.bad, .verdict.warn, .verdict.good { color: #111; }
+        .section-title, .brand-line { color: #111; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ======================= HERO ======================= -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="brand-line">Vault With Leverage</p>
+        <h1>Veteran <span class="gold">Red Tape</span> Recovery System</h1>
+        <p class="tagline">Your files. Rescued.</p>
+        <p class="hook">
+          <strong>Your claim isn't stuck. Your paper trail is.</strong>
+          The VA doesn't lose your paperwork — it buries it. This system digs it out:
+          organized, dated, and audit-ready, across three working modules.
+        </p>
+        <div class="module-chips" aria-label="The three modules">
+          <span class="chip"><b>01</b>&nbsp; Intake &amp; Friction Mapper</span>
+          <span class="chip"><b>02</b>&nbsp; Defensible Evidence Ledger</span>
+          <span class="chip"><b>03</b>&nbsp; Submission &amp; Audit-Trail Vault</span>
+        </div>
+        <div class="privacy-strip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#cda466" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="#cda466" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>
+            Private by design. <span>This system runs entirely in your browser, on this device. There is no account,
+            no sign-up, and no server — nothing you enter is transmitted anywhere. Your entries are stored only in
+            this browser's local storage, on your device, under your control. Free to use.</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ======================= READINESS ======================= -->
+      <section class="readiness" aria-label="Compliance readiness">
+        <div class="readiness-top">
+          <div>
+            <p class="kicker">Compliance readiness</p>
+            <p class="verdict bad" id="verdict-text">NOT READY — BLOCKING GAPS OPEN</p>
+          </div>
+          <dl class="counts">
+            <div><dt>Blocking</dt><dd id="count-blocking" class="bad">0</dd></div>
+            <div><dt>Warnings</dt><dd id="count-warnings">0</dd></div>
+            <div><dt>Ledger</dt><dd id="count-ledger">0</dd></div>
+            <div><dt>Receipts</dt><dd id="count-receipts">0</dd></div>
+          </dl>
+        </div>
+        <p class="profile-line" id="profile-line">No claim profile recorded yet. Start at Intake.</p>
+      </section>
+
+      <!-- ======================= TABS ======================= -->
+      <nav class="tabs" aria-label="Modules">
+        <button type="button" class="tab-btn" id="tab-intake" aria-pressed="true">01 · Intake &amp; Friction Mapper</button>
+        <button type="button" class="tab-btn" id="tab-ledger" aria-pressed="false">02 · Evidence Ledger</button>
+        <button type="button" class="tab-btn" id="tab-vault" aria-pressed="false">03 · Submission Vault</button>
+      </nav>
+
+      <!-- ======================= MODULE 1: INTAKE ======================= -->
+      <div class="module" id="module-intake">
+        <section aria-label="Claim profile">
+          <h2 class="section-title">Claim profile</h2>
+          <form class="form-grid" id="profile-form" novalidate>
+            <div>
+              <label class="field-label" for="pf-claim-type">Claim type</label>
+              <input class="input" id="pf-claim-type" type="text" maxlength="120" placeholder="e.g. Disability compensation — service connection" />
+            </div>
+            <div>
+              <label class="field-label" for="pf-stage">Procedural stage</label>
+              <select class="input" id="pf-stage">
+                <option value="">— Select stage —</option>
+                <option value="initial">Initial Claim</option>
+                <option value="supplemental">Supplemental Claim</option>
+                <option value="higher_level_review">Higher-Level Review</option>
+                <option value="bva_appeal">BVA Appeal</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label class="field-label" for="pf-condition">Condition / issue on claim</label>
+              <input class="input" id="pf-condition" type="text" maxlength="200" placeholder="e.g. Lumbar strain with radiculopathy" />
+            </div>
+            <div>
+              <label class="field-label" for="pf-itf">Effective date / Intent-to-File anchor</label>
+              <input class="input mono" id="pf-itf" type="date" />
+            </div>
+            <div>
+              <label class="field-label" for="pf-decision">Prior decision date (if under review)</label>
+              <input class="input mono" id="pf-decision" type="date" />
+            </div>
+            <p class="deadline-note span-2" id="deadline-note" role="status" hidden></p>
+            <div class="span-2">
+              <label class="field-label" for="pf-notes">Administrative notes</label>
+              <textarea class="input" id="pf-notes" maxlength="1000" placeholder="Procedural facts only — dates, filings, VA correspondence references."></textarea>
+            </div>
+            <div class="form-actions span-2">
+              <button type="submit" class="btn">Save profile</button>
+              <span class="saved-note" id="profile-saved-note"></span>
+            </div>
+            <p class="form-error span-2" id="profile-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section aria-label="Evidence inventory">
+          <h2 class="section-title">Evidence inventory</h2>
+          <p class="section-sub">Status, source, and document date for each evidence class. Required classes block submission readiness when missing.</p>
+          <div class="rows" id="evidence-rows"></div>
+        </section>
+
+        <section aria-label="Gap analysis">
+          <h2 class="section-title">Gap analysis — missing compliance links</h2>
+          <div id="gap-output"></div>
+        </section>
+      </div>
+
+      <!-- ======================= MODULE 2: LEDGER ======================= -->
+      <div class="module" id="module-ledger" hidden>
+        <section aria-label="Add ledger entry">
+          <h2 class="section-title" id="ledger-form-title">New ledger entry</h2>
+          <p class="section-sub">Facts only — date, event, code, source. Every entry must carry a source attribution; edits increment the version stamp.</p>
+          <form class="form-grid" id="ledger-form" novalidate>
+            <div>
+              <label class="field-label" for="le-date">Event date</label>
+              <input class="input mono" id="le-date" type="date" required />
+            </div>
+            <div>
+              <label class="field-label" for="le-kind">Entry type</label>
+              <select class="input" id="le-kind">
+                <option value="symptom">Symptom</option>
+                <option value="appointment" selected>Clinical appointment</option>
+                <option value="diagnosis">Diagnosis</option>
+                <option value="nexus_statement">Nexus statement</option>
+                <option value="service_event">In-service event</option>
+                <option value="other">Other record</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label class="field-label" for="le-title">Title</label>
+              <input class="input" id="le-title" type="text" maxlength="200" placeholder="e.g. Orthopedic consult — lumbar range-of-motion findings" />
+            </div>
+            <div>
+              <label class="field-label" for="le-icd">Diagnostic code (ICD-10)</label>
+              <input class="input mono" id="le-icd" type="text" maxlength="20" placeholder="e.g. M54.16" />
+            </div>
+            <div>
+              <label class="field-label" for="le-standard">VA legal standard</label>
+              <select class="input" id="le-standard">
+                <option value="service_connection">Service connection</option>
+                <option value="continuity">Continuity of symptomatology</option>
+                <option value="aggravation">Aggravation</option>
+                <option value="presumptive">Presumptive condition</option>
+                <option value="none" selected>Not linked</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label class="field-label" for="le-detail">Detail (facts only, no narrative)</label>
+              <textarea class="input" id="le-detail" maxlength="1000" placeholder="Findings, measurements, quoted nexus language — verbatim where it matters."></textarea>
+            </div>
+            <div class="span-2">
+              <label class="field-label" for="le-source">Source attribution</label>
+              <input class="input" id="le-source" type="text" maxlength="300" placeholder="e.g. Treating clinician, clinic name — treatment note" />
+            </div>
+            <div class="form-actions span-2">
+              <button type="submit" class="btn" id="ledger-submit">Add to ledger</button>
+              <button type="button" class="btn btn-outline" id="ledger-cancel-edit" hidden>Cancel edit</button>
+            </div>
+            <p class="form-error span-2" id="ledger-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section aria-label="Ledger entries">
+          <div class="filter-row">
+            <h2 class="section-title" id="ledger-count-title">Chronological ledger — 0 entries</h2>
+            <div>
+              <label class="field-label" for="ledger-filter" style="position:absolute;left:-9999px;">Filter by legal standard</label>
+              <select class="input filter-select" id="ledger-filter">
+                <option value="all">All standards</option>
+                <option value="service_connection">Service connection</option>
+                <option value="continuity">Continuity of symptomatology</option>
+                <option value="aggravation">Aggravation</option>
+                <option value="presumptive">Presumptive condition</option>
+                <option value="none">Not linked</option>
+              </select>
+            </div>
+          </div>
+          <div id="ledger-output"></div>
+        </section>
+      </div>
+
+      <!-- ======================= MODULE 3: VAULT ======================= -->
+      <div class="module" id="module-vault" hidden>
+        <section aria-label="Pre-flight checklist">
+          <h2 class="section-title" id="checklist-title">Pre-flight checklist — 0 of 6 cleared</h2>
+          <div class="progress-track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="checklist-progress">
+            <div class="progress-fill" id="checklist-fill" style="width:0%"></div>
+          </div>
+          <div class="rows" id="checklist-rows"></div>
+        </section>
+
+        <section aria-label="Log a submission receipt">
+          <h2 class="section-title">Log a transmission</h2>
+          <form class="form-grid" id="receipt-form" novalidate>
+            <div>
+              <label class="field-label" for="rc-form">Form / document transmitted</label>
+              <input class="input" id="rc-form" type="text" maxlength="200" placeholder="e.g. VA Form 20-0995 (Supplemental Claim)" />
+            </div>
+            <div>
+              <label class="field-label" for="rc-method">Transmission method</label>
+              <select class="input" id="rc-method">
+                <option value="va_gov_upload">VA.gov upload</option>
+                <option value="quicksubmit">QuickSubmit</option>
+                <option value="fax">Fax</option>
+                <option value="mail">Certified mail</option>
+                <option value="in_person">In person</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="rc-date">Date sent</label>
+              <input class="input mono" id="rc-date" type="date" required />
+            </div>
+            <div>
+              <label class="field-label" for="rc-confirmation">Confirmation / tracking reference</label>
+              <input class="input mono" id="rc-confirmation" type="text" maxlength="200" placeholder="Confirmation no., fax OK page, or tracking no." />
+            </div>
+            <div class="span-2">
+              <label class="field-label" for="rc-notes">Notes</label>
+              <input class="input" id="rc-notes" type="text" maxlength="500" placeholder="Pages sent, enclosures, anomalies." />
+            </div>
+            <div class="form-actions span-2">
+              <button type="submit" class="btn">Log receipt</button>
+            </div>
+            <p class="form-error span-2" id="receipt-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section aria-label="Submission receipts">
+          <h2 class="section-title">Receipt tracker — audit trail</h2>
+          <div id="receipt-output"></div>
+        </section>
+
+        <section aria-label="Your data on this device">
+          <h2 class="section-title">Your data — on this device only</h2>
+          <div class="data-panel" style="margin-top:0.9rem;">
+            <p>
+              <strong>Nothing here leaves your device.</strong> Your dossier is stored in this browser's local
+              storage. Clearing your browser data erases it — export a backup file first if you want a copy you
+              control. The backup is a plain data file you can re-import here on any device.
+            </p>
+            <div class="data-actions">
+              <button type="button" class="btn btn-outline btn-small" id="data-export">Export backup (.json)</button>
+              <button type="button" class="btn btn-outline btn-small" id="data-import-btn">Import backup</button>
+              <input type="file" id="data-import-file" accept="application/json,.json" hidden />
+              <button type="button" class="btn btn-danger btn-small" id="data-erase">Erase everything on this device</button>
+            </div>
+            <p class="data-status" id="data-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ======================= FOOTER ======================= -->
+      <footer>
+        <p class="disclaimer">
+          <strong>Administrative disclaimer.</strong> This system is a documentation management framework only.
+          It is not legal representation, accredited claims-agent advice, or medical advice, and no entry here
+          creates an attorney–client or clinician–patient relationship. It organizes records; it does not file
+          claims. Verify every deadline, form edition, and regulatory requirement against VA.gov and Title 38,
+          Code of Federal Regulations, before acting.
+        </p>
+        <div class="foot-brand">
+          <span class="fb-name">Vault With Leverage</span>
+          <span class="fb-tag">Your files. Rescued.</span>
+          <span class="fb-free">Free · No account · Your data stays on your device</span>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      /* =====================================================================
+         Veteran Red Tape Recovery System — Website Edition
+         All state lives in this browser's localStorage. No network calls.
+         Compliance logic ported from the original Muse space build.
+         ===================================================================== */
+
+      var STORAGE_KEY = "vrt-recovery-website-v1";
+
+      var STAGE_LABELS = {
+        initial: "Initial Claim",
+        supplemental: "Supplemental Claim",
+        higher_level_review: "Higher-Level Review",
+        bva_appeal: "BVA Appeal"
+      };
+      var EVIDENCE_STATUS_LABELS = {
+        on_file: "On file",
+        requested: "Requested",
+        not_obtained: "Not obtained",
+        not_applicable: "Not applicable"
+      };
+      var KIND_LABELS = {
+        symptom: "Symptom",
+        appointment: "Clinical appointment",
+        diagnosis: "Diagnosis",
+        nexus_statement: "Nexus statement",
+        service_event: "In-service event",
+        other: "Other record"
+      };
+      var STANDARD_LABELS = {
+        service_connection: "Service connection",
+        continuity: "Continuity of symptomatology",
+        aggravation: "Aggravation",
+        presumptive: "Presumptive condition",
+        none: "Not linked"
+      };
+      var SOURCE_EXAMPLES = {
+        strs: "e.g. NPRC, received via FOIA request",
+        private_medical: "e.g. Treating provider's clinic — signed records release",
+        nexus_letter: "e.g. Independent medical opinion — examining clinician",
+        dbqs: "e.g. C&P examiner, VA contract exam",
+        buddy_statements: "e.g. Signed lay statement — fellow service member",
+        va_treatment: "e.g. VA medical center — treatment records via VA.gov",
+        personnel_records: "e.g. NPRC / service branch — DD-214 and personnel file"
+      };
+      var METHOD_LABELS = {
+        va_gov_upload: "VA.gov upload",
+        quicksubmit: "QuickSubmit",
+        fax: "Fax",
+        mail: "Certified mail",
+        in_person: "In person",
+        other: "Other"
+      };
+
+      var EVIDENCE_SEED = [
+        { itemKey: "strs", label: "Service Treatment Records (STRs)", tier: "required" },
+        { itemKey: "private_medical", label: "Private medical records", tier: "required" },
+        { itemKey: "nexus_letter", label: "Nexus letter (medical opinion linking condition to service)", tier: "required" },
+        { itemKey: "dbqs", label: "Disability Benefits Questionnaires (DBQs)", tier: "supporting" },
+        { itemKey: "buddy_statements", label: "Buddy / lay statements", tier: "supporting" },
+        { itemKey: "va_treatment", label: "VA treatment records", tier: "supporting" },
+        { itemKey: "personnel_records", label: "Service personnel records / DD-214", tier: "supporting" }
+      ];
+
+      var CHECKLIST_SEED = [
+        { itemKey: "form_current", label: "Correct, current-edition form for the claim stage", detail: "Verify the form number and edition date against the stage selected at intake." },
+        { itemKey: "signed", label: "Every form signed and dated by the claimant", detail: "Unsigned submissions are returned without action." },
+        { itemKey: "itf_preserved", label: "Intent-to-File anchor preserved and on record", detail: "Confirm the ITF date precedes the submission and has not lapsed." },
+        { itemKey: "evidence_indexed", label: "All evidence indexed against the ledger", detail: "Each document in the packet maps to a ledger entry with a source." },
+        { itemKey: "copies_retained", label: "Complete copy of the submission retained", detail: "Retain the full packet exactly as transmitted, page for page." },
+        { itemKey: "transmission_planned", label: "Transmission method selected with confirmation capture", detail: "Upload, QuickSubmit, or fax — with a way to record the confirmation number." }
+      ];
+
+      /* ---------------- State ---------------- */
+
+      function freshState() {
+        return {
+          profile: null,
+          evidence: EVIDENCE_SEED.map(function (e, i) {
+            return { id: i + 1, itemKey: e.itemKey, label: e.label, tier: e.tier, status: "not_obtained", source: "", docDate: null };
+          }),
+          ledger: [],
+          checklist: CHECKLIST_SEED.map(function (c, i) {
+            return { id: i + 1, itemKey: c.itemKey, label: c.label, detail: c.detail, done: false };
+          }),
+          receipts: [],
+          seq: { ledger: 1, receipt: 1 }
+        };
+      }
+
+      var state = freshState();
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.evidence) && Array.isArray(parsed.checklist)) {
+            state = parsed;
+            if (!state.seq) state.seq = { ledger: 1, receipt: 1 };
+            if (!Array.isArray(state.ledger)) state.ledger = [];
+            if (!Array.isArray(state.receipts)) state.receipts = [];
+          }
+        } catch (e) { /* corrupted storage falls back to a fresh dossier */ }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked: page still works for the session */ }
+      }
+
+      /* ---------------- Helpers ---------------- */
+
+      function $(id) { return document.getElementById(id); }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        var d = new Date(iso + "T00:00:00");
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function deadlineNote(stage, decisionDate) {
+        if (!decisionDate) return null;
+        if (stage !== "supplemental" && stage !== "higher_level_review") return null;
+        var decision = new Date(decisionDate + "T00:00:00");
+        if (isNaN(decision.getTime())) return null;
+        var deadline = new Date(decision);
+        deadline.setFullYear(deadline.getFullYear() + 1);
+        var days = Math.ceil((deadline.getTime() - Date.now()) / 86400000);
+        var when = deadline.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+        if (days < 0) {
+          return "One-year window from the " + fmtDate(decisionDate) + " decision closed on " + when +
+            ". Effective-date preservation is at risk — verify options before filing.";
+        }
+        return "One-year window from the " + fmtDate(decisionDate) + " decision closes " + when +
+          " (" + days + " days). Filing inside the window preserves the effective date.";
+      }
+
+      /* ---------------- Gap analysis (ported logic) ---------------- */
+
+      function computeGaps() {
+        var gaps = [];
+        var profile = state.profile;
+        var evidence = state.evidence;
+        var ledger = state.ledger;
+        var checklist = state.checklist;
+
+        if (!profile || !profile.claimType.trim()) {
+          gaps.push({ severity: "blocking", area: "Intake", message: "Claim type not recorded. The dossier has no defined scope." });
+        }
+        if (!profile || !profile.stage) {
+          gaps.push({ severity: "blocking", area: "Intake", message: "Procedural stage not selected (Initial, Supplemental, Higher-Level Review, or BVA Appeal)." });
+        }
+        if (!profile || !profile.itfDate) {
+          gaps.push({ severity: "blocking", area: "Intake", message: "No effective-date / Intent-to-File anchor on record. The earliest payable date is unprotected." });
+        }
+        if (profile && (profile.stage === "supplemental" || profile.stage === "higher_level_review") && !profile.decisionDate) {
+          gaps.push({ severity: "warning", area: "Intake", message: "Prior decision date not recorded. The one-year window for preserving the effective date cannot be verified." });
+        }
+
+        evidence.forEach(function (item) {
+          if (item.status === "not_applicable") return;
+          if (item.status === "not_obtained") {
+            gaps.push({
+              severity: item.tier === "required" ? "blocking" : "warning",
+              area: "Evidence",
+              message: item.label + ": not obtained. " + (item.tier === "required" ? "A required compliance link is missing." : "Supporting evidence absent.")
+            });
+          } else if (item.status === "requested") {
+            gaps.push({ severity: "warning", area: "Evidence", message: item.label + ": requested but not yet in hand. Do not submit against a pending record." });
+          } else if (item.status === "on_file" && !item.source.trim()) {
+            gaps.push({ severity: "warning", area: "Evidence", message: item.label + ": marked on file but no source attribution recorded." });
+          }
+        });
+
+        var nexus = null;
+        evidence.forEach(function (e) { if (e.itemKey === "nexus_letter") nexus = e; });
+        if (nexus && nexus.status === "on_file") {
+          var hasNexusEntry = ledger.some(function (l) { return l.kind === "nexus_statement"; });
+          if (!hasNexusEntry) {
+            gaps.push({ severity: "warning", area: "Ledger", message: "Nexus letter is on file but no ledger entry records its nexus statement against a legal standard." });
+          }
+        }
+        if (ledger.length === 0) {
+          gaps.push({ severity: "warning", area: "Ledger", message: "Evidence ledger is empty. No chronological chain exists to audit." });
+        }
+        var unlinked = ledger.filter(function (l) { return l.legalStandard === "none"; }).length;
+        if (unlinked > 0) {
+          gaps.push({
+            severity: "warning", area: "Ledger",
+            message: unlinked + " ledger " + (unlinked === 1 ? "entry is" : "entries are") +
+              " not linked to a VA legal standard (service connection, continuity, aggravation, presumptive)."
+          });
+        }
+
+        var openItems = checklist.filter(function (c) { return !c.done; }).length;
+        if (openItems > 0) {
+          gaps.push({ severity: "warning", area: "Vault", message: "Pre-flight checklist incomplete: " + openItems + " of " + checklist.length + " items open. Do not transmit until cleared." });
+        }
+
+        var blocking = gaps.filter(function (g) { return g.severity === "blocking"; }).length;
+        var warnings = gaps.length - blocking;
+        return {
+          gaps: gaps,
+          readiness: {
+            blocking: blocking,
+            warnings: warnings,
+            verdict: blocking > 0 ? "not_ready" : warnings > 0 ? "ready_with_gaps" : "audit_ready"
+          }
+        };
+      }
+
+      /* ---------------- Rendering ---------------- */
+
+      function renderReadiness() {
+        var result = computeGaps();
+        var r = result.readiness;
+        var verdictEl = $("verdict-text");
+        if (r.verdict === "audit_ready") { verdictEl.textContent = "AUDIT-READY"; verdictEl.className = "verdict good"; }
+        else if (r.verdict === "ready_with_gaps") { verdictEl.textContent = "READY — WITH OPEN GAPS"; verdictEl.className = "verdict warn"; }
+        else { verdictEl.textContent = "NOT READY — BLOCKING GAPS OPEN"; verdictEl.className = "verdict bad"; }
+
+        var bEl = $("count-blocking");
+        bEl.textContent = r.blocking;
+        bEl.className = r.blocking ? "bad" : "";
+        var wEl = $("count-warnings");
+        wEl.textContent = r.warnings;
+        wEl.className = r.warnings ? "warn" : "";
+        $("count-ledger").textContent = state.ledger.length;
+        $("count-receipts").textContent = state.receipts.length;
+
+        var p = state.profile;
+        if (p && (p.stage || p.claimType)) {
+          var parts = [];
+          parts.push(p.claimType || "Claim type unrecorded");
+          if (p.stage) parts.push(STAGE_LABELS[p.stage] || p.stage);
+          if (p.conditionName) parts.push(p.conditionName);
+          parts.push(p.itfDate ? "ITF anchor " + fmtDate(p.itfDate) : "No ITF anchor");
+          $("profile-line").textContent = parts.join(" · ");
+        } else {
+          $("profile-line").textContent = "No claim profile recorded yet. Start at Intake.";
+        }
+
+        /* Gap analysis */
+        var out = $("gap-output");
+        if (result.gaps.length === 0) {
+          out.innerHTML = '<p class="all-clear">No open gaps. Intake, evidence, ledger, and pre-flight checks are all satisfied.</p>';
+        } else {
+          var html = '<ul class="gap-list">';
+          result.gaps.forEach(function (gap) {
+            html += '<li class="gap-item"><span class="gap-sev ' + gap.severity + '">' +
+              (gap.severity === "blocking" ? "■ Blocking" : "▲ Warning") + "</span>" +
+              '<span><span class="gap-area">' + esc(gap.area) + " — </span>" + esc(gap.message) + "</span></li>";
+          });
+          html += "</ul>";
+          out.innerHTML = html;
+        }
+      }
+
+      function renderEvidence() {
+        var wrap = $("evidence-rows");
+        var html = "";
+        state.evidence.forEach(function (item) {
+          html += '<div class="row" data-evidence-id="' + item.id + '">' +
+            '<div class="row-head"><p class="row-title">' + esc(item.label) +
+            '<span class="tier-tag ' + esc(item.tier) + '">' + esc(item.tier) + "</span></p>" +
+            '<span class="status-tag ' + esc(item.status) + '">' + esc(EVIDENCE_STATUS_LABELS[item.status] || item.status) + "</span></div>" +
+            '<div class="row-grid">' +
+            '<div><label class="field-label" for="ev-status-' + item.id + '">Status</label>' +
+            '<select class="input ev-status" id="ev-status-' + item.id + '">' +
+            ["on_file", "requested", "not_obtained", "not_applicable"].map(function (s) {
+              return '<option value="' + s + '"' + (item.status === s ? " selected" : "") + ">" + EVIDENCE_STATUS_LABELS[s] + "</option>";
+            }).join("") + "</select></div>" +
+            '<div><label class="field-label" for="ev-source-' + item.id + '">Source attribution</label>' +
+            '<input class="input ev-source" id="ev-source-' + item.id + '" type="text" maxlength="300" placeholder="' +
+            esc(SOURCE_EXAMPLES[item.itemKey] || "Custodian, request method, and date received") + '" value="' + esc(item.source) + '" /></div>' +
+            '<div><label class="field-label" for="ev-date-' + item.id + '">Document date</label>' +
+            '<input class="input mono ev-date" id="ev-date-' + item.id + '" type="date" value="' + esc(item.docDate || "") + '" /></div>' +
+            '<button type="button" class="btn btn-outline btn-small ev-update" disabled>Update</button>' +
+            "</div>" +
+            '<p class="form-error ev-error" role="alert" hidden></p>' +
+            "</div>";
+        });
+        wrap.innerHTML = html;
+
+        wrap.querySelectorAll(".row").forEach(function (row) {
+          var id = parseInt(row.getAttribute("data-evidence-id"), 10);
+          var item = state.evidence.filter(function (e) { return e.id === id; })[0];
+          var statusEl = row.querySelector(".ev-status");
+          var sourceEl = row.querySelector(".ev-source");
+          var dateEl = row.querySelector(".ev-date");
+          var btn = row.querySelector(".ev-update");
+          function refreshDirty() {
+            var dirty = statusEl.value !== item.status || sourceEl.value !== item.source || dateEl.value !== (item.docDate || "");
+            btn.disabled = !dirty;
+          }
+          [statusEl, sourceEl, dateEl].forEach(function (el) {
+            el.addEventListener("input", refreshDirty);
+            el.addEventListener("change", refreshDirty);
+          });
+          btn.addEventListener("click", function () {
+            item.status = statusEl.value;
+            item.source = sourceEl.value.trim();
+            item.docDate = dateEl.value || null;
+            saveState();
+            renderEvidence();
+            renderReadiness();
+          });
+        });
+      }
+
+      var editingLedgerId = null;
+
+      function sortedLedger() {
+        return state.ledger.slice().sort(function (a, b) {
+          if (a.eventDate !== b.eventDate) return a.eventDate < b.eventDate ? -1 : 1;
+          return a.id - b.id;
+        });
+      }
+
+      function renderLedger() {
+        var filter = $("ledger-filter").value;
+        var all = sortedLedger();
+        var entries = filter === "all" ? all : all.filter(function (l) { return l.legalStandard === filter; });
+        $("ledger-count-title").textContent =
+          "Chronological ledger — " + entries.length + " of " + all.length + (all.length === 1 ? " entry" : " entries");
+        var out = $("ledger-output");
+        if (entries.length === 0) {
+          out.innerHTML = '<p class="empty-box">No ledger entries' + (filter !== "all" ? " match this standard" : " yet") +
+            ". The chain of evidence starts with the first dated, sourced entry.</p>";
+          return;
+        }
+        var html = '<div class="rows">';
+        entries.forEach(function (entry) {
+          var linked = entry.legalStandard !== "none";
+          html += '<div class="row">' +
+            '<div class="entry-meta">' +
+            '<span class="entry-date">' + esc(fmtDate(entry.eventDate)) + "</span>" +
+            '<span class="entry-kind">' + esc(KIND_LABELS[entry.kind] || entry.kind) + "</span>" +
+            (entry.icdCode ? '<span class="entry-icd">ICD-10 ' + esc(entry.icdCode) + "</span>" : "") +
+            '<span class="entry-standard ' + (linked ? "linked" : "unlinked") + '">' + esc(STANDARD_LABELS[entry.legalStandard] || entry.legalStandard) + "</span>" +
+            '<span class="entry-version">v' + entry.version + "</span>" +
+            "</div>" +
+            '<p class="entry-title">' + esc(entry.title) + "</p>" +
+            (entry.detail ? '<p class="entry-detail">' + esc(entry.detail) + "</p>" : "") +
+            '<p class="entry-source">Source: ' + esc(entry.source) + "</p>" +
+            '<div class="entry-actions">' +
+            '<button type="button" class="btn btn-outline btn-small le-edit" data-id="' + entry.id + '">Edit (new version)</button>' +
+            '<button type="button" class="btn btn-danger btn-small le-delete" data-id="' + entry.id + '">Delete</button>' +
+            "</div></div>";
+        });
+        html += "</div>";
+        out.innerHTML = html;
+
+        out.querySelectorAll(".le-edit").forEach(function (btn) {
+          btn.addEventListener("click", function () { startLedgerEdit(parseInt(btn.getAttribute("data-id"), 10)); });
+        });
+        out.querySelectorAll(".le-delete").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = parseInt(btn.getAttribute("data-id"), 10);
+            state.ledger = state.ledger.filter(function (l) { return l.id !== id; });
+            if (editingLedgerId === id) cancelLedgerEdit();
+            saveState();
+            renderLedger();
+            renderReadiness();
+          });
+        });
+      }
+
+      function renderChecklist() {
+        var doneCount = state.checklist.filter(function (c) { return c.done; }).length;
+        var total = state.checklist.length;
+        $("checklist-title").textContent = "Pre-flight checklist — " + doneCount + " of " + total + " cleared";
+        var track = $("checklist-progress");
+        track.setAttribute("aria-valuenow", doneCount);
+        track.setAttribute("aria-valuemax", total);
+        var fill = $("checklist-fill");
+        fill.style.width = total ? (doneCount / total) * 100 + "%" : "0%";
+        fill.className = "progress-fill" + (total > 0 && doneCount === total ? " complete" : "");
+
+        var wrap = $("checklist-rows");
+        var html = "";
+        state.checklist.forEach(function (item) {
+          html += '<div class="row check-item' + (item.done ? " done" : "") + '">' +
+            '<label><input type="checkbox" class="ck-toggle" data-id="' + item.id + '"' + (item.done ? " checked" : "") + " />" +
+            '<span><span class="check-label">' + esc(item.label) + '</span>' +
+            '<span class="check-detail">' + esc(item.detail) + "</span></span></label></div>";
+        });
+        wrap.innerHTML = html;
+        wrap.querySelectorAll(".ck-toggle").forEach(function (box) {
+          box.addEventListener("change", function () {
+            var id = parseInt(box.getAttribute("data-id"), 10);
+            state.checklist.forEach(function (c) { if (c.id === id) c.done = box.checked; });
+            saveState();
+            renderChecklist();
+            renderReadiness();
+          });
+        });
+      }
+
+      function renderReceipts() {
+        var out = $("receipt-output");
+        if (state.receipts.length === 0) {
+          out.innerHTML = '<p class="empty-box">No transmissions logged. Every submission leaves this vault with a receipt — or it did not happen.</p>';
+          return;
+        }
+        var sorted = state.receipts.slice().sort(function (a, b) {
+          if (a.sentDate !== b.sentDate) return a.sentDate < b.sentDate ? 1 : -1;
+          return b.id - a.id;
+        });
+        var html = '<div class="rows">';
+        sorted.forEach(function (r) {
+          html += '<div class="row">' +
+            '<div class="entry-meta">' +
+            '<span class="entry-date">' + esc(fmtDate(r.sentDate)) + "</span>" +
+            '<span class="entry-kind">' + esc(METHOD_LABELS[r.method] || r.method) + "</span>" +
+            "</div>" +
+            '<p class="entry-title">' + esc(r.formName) + "</p>" +
+            (r.confirmation
+              ? '<p class="receipt-confirm">Confirmation: <b>' + esc(r.confirmation) + "</b></p>"
+              : '<p class="receipt-noconfirm">NO CONFIRMATION RECORDED — transmission unverified</p>') +
+            (r.notes ? '<p class="receipt-notes">' + esc(r.notes) + "</p>" : "") +
+            '<div class="entry-actions"><button type="button" class="btn btn-danger btn-small rc-delete" data-id="' + r.id + '">Delete receipt</button></div>' +
+            "</div>";
+        });
+        html += "</div>";
+        out.innerHTML = html;
+        out.querySelectorAll(".rc-delete").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = parseInt(btn.getAttribute("data-id"), 10);
+            state.receipts = state.receipts.filter(function (r) { return r.id !== id; });
+            saveState();
+            renderReceipts();
+            renderReadiness();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderReadiness();
+        renderEvidence();
+        renderLedger();
+        renderChecklist();
+        renderReceipts();
+      }
+
+      /* ---------------- Profile form ---------------- */
+
+      function fillProfileForm() {
+        var p = state.profile;
+        $("pf-claim-type").value = p ? p.claimType : "";
+        $("pf-stage").value = p ? p.stage : "";
+        $("pf-condition").value = p ? p.conditionName : "";
+        $("pf-itf").value = p && p.itfDate ? p.itfDate : "";
+        $("pf-decision").value = p && p.decisionDate ? p.decisionDate : "";
+        $("pf-notes").value = p ? p.notes : "";
+        $("profile-saved-note").textContent = p ? "Last updated " + new Date(p.updatedAt).toLocaleString("en-US") : "";
+        updateDeadlineNote();
+      }
+
+      function updateDeadlineNote() {
+        var note = deadlineNote($("pf-stage").value, $("pf-decision").value || null);
+        var el = $("deadline-note");
+        if (note) { el.textContent = note; el.hidden = false; }
+        else { el.textContent = ""; el.hidden = true; }
+      }
+
+      /* ---------------- Ledger form ---------------- */
+
+      function resetLedgerForm() {
+        $("le-date").value = "";
+        $("le-kind").value = "appointment";
+        $("le-title").value = "";
+        $("le-icd").value = "";
+        $("le-standard").value = "none";
+        $("le-detail").value = "";
+        $("le-source").value = "";
+      }
+
+      function startLedgerEdit(id) {
+        var entry = state.ledger.filter(function (l) { return l.id === id; })[0];
+        if (!entry) return;
+        editingLedgerId = id;
+        $("le-date").value = entry.eventDate;
+        $("le-kind").value = entry.kind;
+        $("le-title").value = entry.title;
+        $("le-icd").value = entry.icdCode;
+        $("le-standard").value = entry.legalStandard;
+        $("le-detail").value = entry.detail;
+        $("le-source").value = entry.source;
+        $("ledger-form-title").textContent = "Edit ledger entry (creates a new version)";
+        $("ledger-submit").textContent = "Save new version";
+        $("ledger-cancel-edit").hidden = false;
+        $("ledger-error").hidden = true;
+        showTab("ledger");
+        $("le-title").focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function cancelLedgerEdit() {
+        editingLedgerId = null;
+        resetLedgerForm();
+        $("ledger-form-title").textContent = "New ledger entry";
+        $("ledger-submit").textContent = "Add to ledger";
+        $("ledger-cancel-edit").hidden = true;
+      }
+
+      /* ---------------- Tabs ---------------- */
+
+      function showTab(name) {
+        ["intake", "ledger", "vault"].forEach(function (t) {
+          $("module-" + t).hidden = t !== name;
+          $("tab-" + t).setAttribute("aria-pressed", t === name ? "true" : "false");
+        });
+      }
+
+      /* ---------------- Data panel ---------------- */
+
+      function setDataStatus(msg) { $("data-status").textContent = msg; }
+
+      /* ---------------- Wiring ---------------- */
+
+      function init() {
+        loadState();
+
+        ["intake", "ledger", "vault"].forEach(function (t) {
+          $("tab-" + t).addEventListener("click", function () { showTab(t); });
+        });
+
+        /* Profile */
+        fillProfileForm();
+        $("pf-stage").addEventListener("change", updateDeadlineNote);
+        $("pf-decision").addEventListener("change", updateDeadlineNote);
+        $("pf-decision").addEventListener("input", updateDeadlineNote);
+        $("profile-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          state.profile = {
+            claimType: $("pf-claim-type").value.trim(),
+            stage: $("pf-stage").value,
+            conditionName: $("pf-condition").value.trim(),
+            itfDate: $("pf-itf").value || null,
+            decisionDate: $("pf-decision").value || null,
+            notes: $("pf-notes").value.trim(),
+            updatedAt: new Date().toISOString()
+          };
+          saveState();
+          $("profile-error").hidden = true;
+          $("profile-saved-note").textContent = "Last updated " + new Date(state.profile.updatedAt).toLocaleString("en-US");
+          renderReadiness();
+        });
+
+        /* Ledger */
+        $("ledger-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var errEl = $("ledger-error");
+          var eventDate = $("le-date").value;
+          var title = $("le-title").value.trim();
+          var source = $("le-source").value.trim();
+          var msg = null;
+          if (!eventDate) msg = "An event date is required — the ledger is chronological.";
+          else if (!title) msg = "A title is required.";
+          else if (!source) msg = "Source attribution is required. Unsourced entries are not defensible.";
+          if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+          errEl.hidden = true;
+          var payload = {
+            eventDate: eventDate,
+            kind: $("le-kind").value,
+            title: title,
+            detail: $("le-detail").value.trim(),
+            icdCode: $("le-icd").value.trim(),
+            legalStandard: $("le-standard").value,
+            source: source
+          };
+          if (editingLedgerId) {
+            state.ledger.forEach(function (l) {
+              if (l.id === editingLedgerId) {
+                l.eventDate = payload.eventDate; l.kind = payload.kind; l.title = payload.title;
+                l.detail = payload.detail; l.icdCode = payload.icdCode;
+                l.legalStandard = payload.legalStandard; l.source = payload.source;
+                l.version = (l.version || 1) + 1;
+              }
+            });
+            cancelLedgerEdit();
+          } else {
+            payload.id = state.seq.ledger++;
+            payload.version = 1;
+            state.ledger.push(payload);
+            resetLedgerForm();
+          }
+          saveState();
+          renderLedger();
+          renderReadiness();
+        });
+        $("ledger-cancel-edit").addEventListener("click", cancelLedgerEdit);
+        $("ledger-filter").addEventListener("change", renderLedger);
+
+        /* Receipts */
+        $("receipt-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var errEl = $("receipt-error");
+          var formName = $("rc-form").value.trim();
+          var sentDate = $("rc-date").value;
+          var msg = null;
+          if (!formName) msg = "Form name is required.";
+          else if (!sentDate) msg = "Date sent is required.";
+          if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+          errEl.hidden = true;
+          state.receipts.push({
+            id: state.seq.receipt++,
+            formName: formName,
+            method: $("rc-method").value,
+            sentDate: sentDate,
+            confirmation: $("rc-confirmation").value.trim(),
+            notes: $("rc-notes").value.trim()
+          });
+          $("rc-form").value = "";
+          $("rc-date").value = "";
+          $("rc-confirmation").value = "";
+          $("rc-notes").value = "";
+          saveState();
+          renderReceipts();
+          renderReadiness();
+        });
+
+        /* Data export / import / erase */
+        $("data-export").addEventListener("click", function () {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          var stamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = "va-red-tape-dossier-backup-" + stamp + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          setDataStatus("Backup exported — keep the file somewhere safe. It contains everything on this device.");
+        });
+        $("data-import-btn").addEventListener("click", function () { $("data-import-file").click(); });
+        $("data-import-file").addEventListener("change", function () {
+          var file = this.files && this.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result));
+              if (!parsed || !Array.isArray(parsed.evidence) || !Array.isArray(parsed.checklist) ||
+                  !Array.isArray(parsed.ledger) || !Array.isArray(parsed.receipts)) {
+                throw new Error("shape");
+              }
+              state = parsed;
+              if (!state.seq) {
+                var maxL = 0, maxR = 0;
+                state.ledger.forEach(function (l) { if (l.id > maxL) maxL = l.id; });
+                state.receipts.forEach(function (r) { if (r.id > maxR) maxR = r.id; });
+                state.seq = { ledger: maxL + 1, receipt: maxR + 1 };
+              }
+              cancelLedgerEdit();
+              saveState();
+              fillProfileForm();
+              renderAll();
+              setDataStatus("Backup imported. The dossier on this device now matches the file.");
+            } catch (err) {
+              setDataStatus("That file could not be read as a dossier backup. Nothing was changed.");
+            }
+          };
+          reader.readAsText(file);
+          this.value = "";
+        });
+        var eraseArmed = false;
+        $("data-erase").addEventListener("click", function () {
+          if (!eraseArmed) {
+            eraseArmed = true;
+            this.textContent = "Tap again to permanently erase";
+            setDataStatus("Erase removes the profile, evidence, ledger, checklist, and receipts stored on this device. Export a backup first if you need one.");
+            var btn = this;
+            setTimeout(function () {
+              eraseArmed = false;
+              btn.textContent = "Erase everything on this device";
+            }, 6000);
+            return;
+          }
+          eraseArmed = false;
+          this.textContent = "Erase everything on this device";
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          state = freshState();
+          cancelLedgerEdit();
+          fillProfileForm();
+          renderAll();
+          setDataStatus("Erased. This device now holds a fresh, empty dossier.");
+        });
+
+        renderAll();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    </script>
+  </body>
+</html>
